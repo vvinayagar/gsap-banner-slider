@@ -1,0 +1,413 @@
+﻿.gbs-slider {
+  position: relative;
+  width: var(--gbs-width, 100%);
+  height: var(--gbs-height, 60vh);
+  min-height: var(--gbs-height, 60vh);
+  min-height: var(--gbs-height, 60vh);
+  max-width: 100%;
+  overflow: hidden;
+  background: radial-gradient(circle at 20% 20%, rgba(64, 255, 214, 0.15), transparent 45%),
+    radial-gradient(circle at 80% 10%, rgba(80, 128, 255, 0.18), transparent 40%),
+    radial-gradient(circle at 50% 80%, rgba(255, 120, 90, 0.12), transparent 45%),
+    #07070c;
+  color: #f5f7ff;
+  font-family: "Montserrat", Arial, sans-serif;
+}
+
+.gbs-slides {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.gbs-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.gbs-slide.is-active {
+  z-index: 2;
+  opacity: 1;
+}
+
+.gbs-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.gbs-media img,
+.gbs-media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.gbs-media-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #111118;
+  color: #e5e5e5;
+}
+
+.gbs-overlay {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  z-index: 5;
+}
+
+.gbs-morph-svg {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.gbs-overlay-color {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.gbs-overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, rgba(8, 8, 18, 0.2), rgba(8, 8, 18, 0.65));
+  opacity: var(--gbs-overlay-opacity, 0.55);
+  z-index: 0;
+}
+
+.gbs-overlay::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+  background-size: 32px 32px;
+  opacity: 0.18;
+  z-index: 0;
+}
+
+.gbs-boxes {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.gbs-box {
+  position: absolute;
+  background: rgba(0, 0, 0, 0.45);
+  transform-origin: left center;
+}
+
+.gbs-shards {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.gbs-shard {
+  position: absolute;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--gbs-accent, #56ffde) 55%, transparent), color-mix(in srgb, var(--gbs-accent-2, #6b7bff) 55%, transparent));
+  box-shadow: 0 0 12px color-mix(in srgb, var(--gbs-accent-2, #6b7bff) 40%, transparent);
+  opacity: 0.85;
+}
+
+.gbs-scanlines {
+  position: absolute;
+  inset: -20% 0;
+  z-index: 1;
+  pointer-events: none;
+  background: repeating-linear-gradient(to bottom, color-mix(in srgb, var(--gbs-accent, #56ffde) 45%, transparent) 0 1px, transparent 1px 7px);
+  opacity: 0;
+  mix-blend-mode: screen;
+}
+
+.gbs-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image: linear-gradient(color-mix(in srgb, var(--gbs-accent-2, #6b7bff) 45%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--gbs-accent-2, #6b7bff) 45%, transparent) 1px, transparent 1px);
+  background-size: 80px 80px;
+  opacity: 0;
+}
+
+.gbs-glow {
+  position: absolute;
+  inset: -20% -10%;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(circle at 30% 40%, color-mix(in srgb, var(--gbs-accent, #56ffde) 50%, transparent), transparent 50%),
+    radial-gradient(circle at 70% 20%, color-mix(in srgb, var(--gbs-accent-2, #6b7bff) 45%, transparent), transparent 45%);
+  opacity: 0;
+  mix-blend-mode: screen;
+}
+
+.gbs-content {
+  position: relative;
+  position: absolute;
+  left: 8%;
+  top: 10%;
+  z-index: 6;
+  max-width: 60%;
+  transform: translate(var(--gbs-tx, 0), var(--gbs-ty, 0));
+  opacity: 0;
+  box-sizing: border-box;
+}
+
+.gbs-content.is-visible {
+  opacity: 1;
+}
+
+.gbs-align-center .gbs-content,
+.gbs-slide.gbs-align-center .gbs-content {
+  position: relative;
+  left: 50%;
+  --gbs-tx: -50%;
+  text-align: center;
+}
+
+.gbs-align-right .gbs-content,
+.gbs-slide.gbs-align-right .gbs-content {
+  position: relative;
+  left: auto;
+  right: 8%;
+  text-align: right;
+}
+
+.gbs-valign-middle .gbs-content,
+.gbs-slide.gbs-valign-middle .gbs-content {
+  position: relative;
+  top: 50%;
+  --gbs-ty: -50%;
+}
+
+.gbs-kenburns-in .gbs-media img,
+.gbs-kenburns-in .gbs-media video {
+  animation: gbs-kenburns-in 12s ease-in-out infinite;
+}
+
+.gbs-kenburns-out .gbs-media img,
+.gbs-kenburns-out .gbs-media video {
+  animation: gbs-kenburns-out 12s ease-in-out infinite;
+}
+
+@keyframes gbs-kenburns-in {
+  0% { transform: scale(1) translate3d(0, 0, 0); }
+  100% { transform: scale(1.08) translate3d(0, -2%, 0); }
+}
+
+@keyframes gbs-kenburns-out {
+  0% { transform: scale(1.08) translate3d(0, -2%, 0); }
+  100% { transform: scale(1) translate3d(0, 0, 0); }
+}
+
+.gbs-headline {
+  font-size: clamp(2rem, 4vw, 4.5rem);
+  margin: 0 0 0.5rem;
+  letter-spacing: 0.01em;
+}
+
+.gbs-subheadline {
+  font-size: clamp(1rem, 2vw, 1.4rem);
+  margin: 0 0 1.5rem;
+  opacity: 0.85;
+}
+
+.gbs-subheadline p {
+  margin: 0 0 1rem;
+}
+.gbs-button {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  background: linear-gradient(120deg, var(--gbs-accent, #56ffde), var(--gbs-accent-2, #6b7bff));
+  color: #05060b;
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: 999px;
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--gbs-accent, #56ffde) 35%, transparent);
+}
+
+.gbs-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 0;
+  background: rgba(9, 9, 18, 0.7);
+  color: #f5f7ff;
+  padding: 0.55rem 0.65rem;
+  cursor: pointer;
+  z-index: 5;
+  backdrop-filter: blur(6px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gbs-arrow svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+.gbs-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  border: 0;
+}
+
+.gbs-prev {
+  left: 1rem;
+}
+
+.gbs-next {
+  right: 1rem;
+}
+
+.gbs-dots {
+  position: absolute;
+  bottom: 1.2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 0.6rem;
+  z-index: 5;
+}
+
+.gbs-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 0;
+  background: color-mix(in srgb, var(--gbs-accent-2, #6b7bff) 35%, transparent);
+  cursor: pointer;
+}
+
+.gbs-dot.is-active {
+  background: var(--gbs-accent, #56ffde);
+}
+
+
+.gbs-hide-scanlines .gbs-scanlines,
+.gbs-hide-grid .gbs-grid,
+.gbs-hide-glow .gbs-glow {
+  display: none;
+}
+
+.gbs-slide-no-scanlines .gbs-scanlines,
+.gbs-slide-no-grid .gbs-grid,
+.gbs-slide-no-glow .gbs-glow {
+  display: none;
+}
+
+.gbs-hidden {
+  display: none;
+}
+
+/* Ensure Elementor containers don't paint over the slider. */
+.gbs-slider-host,
+.gbs-slider-host > .e-con-inner,
+.gbs-slider-host-inner,
+.gbs-slider-widget-container {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+.gbs-slider-host > .elementor-background-overlay,
+.gbs-slider-host > .elementor-shape,
+.gbs-slider-host > .elementor-shape-top,
+.gbs-slider-host > .elementor-shape-bottom {
+  opacity: 0 !important;
+  pointer-events: none;
+}
+
+.gbs-slider-host > .e-con-inner,
+.gbs-slider-host-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.gbs-slider-host.gbs-slider-host-flex,
+.gbs-slider-host-inner.gbs-slider-host-flex {
+  display: block !important;
+}
+
+.gbs-slider-host.gbs-slider-host-flex > .e-con-inner {
+  width: 100%;
+  max-width: 100%;
+}
+
+.gbs-slider-host.gbs-slider-host-flex .gbs-slider {
+  align-self: stretch;
+  width: 100%;
+}
+
+.elementor .gbs-slider {
+  position: relative;
+  z-index: 2;
+}
+
+/* Keep the slider visible even when Elementor briefly marks parents invisible. */
+.elementor-widget-gbs_banner_slider.elementor-invisible,
+.elementor-element.elementor-invisible .gbs-slider {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+}
+
+@media (max-width: 768px) {
+  .gbs-content {
+  position: relative;
+    left: 6%;
+    right: 6%;
+    max-width: 88%;
+  }
+}
+
+
+.gbs-shape-overlays {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.gbs-checker {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: repeat(6, 1fr);
+  z-index: 4;
+  pointer-events: none;
+}
+
+.gbs-checker-cell {
+  background: none;
+  opacity: 0;
+  transform: scale(0);
+}
+

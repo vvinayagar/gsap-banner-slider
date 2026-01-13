@@ -1,0 +1,37 @@
+﻿.gbs-order-list {
+  margin-top: 16px;
+  background: #fff;
+  border: 1px solid #e2e2e2;
+  max-width: 680px;
+}
+
+.gbs-order-item {
+  display: grid;
+  grid-template-columns: 40px 1fr 120px;
+  align-items: center;
+  padding: 10px 12px;
+  border-bottom: 1px solid #f0f0f0;
+  cursor: move;
+}
+
+.gbs-order-item:last-child {
+  border-bottom: 0;
+}
+
+.gbs-order-handle {
+  font-size: 18px;
+  color: #666;
+}
+
+.gbs-order-title {
+  font-weight: 600;
+}
+
+.gbs-order-status {
+  text-align: right;
+  color: #666;
+}
+
+.gbs-order-note {
+  margin-top: 10px;
+}

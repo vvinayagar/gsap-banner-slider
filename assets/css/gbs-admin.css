@@ -1,0 +1,42 @@
+﻿.gbs-admin-section {
+  margin: 16px 0;
+  padding: 12px;
+  border: 1px solid #e2e2e2;
+  background: #fafafa;
+}
+
+.gbs-admin-section h4 {
+  margin: 0 0 10px;
+}
+
+.gbs-media-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.gbs-media-url {
+  flex: 1;
+}
+
+.gbs-media-preview img,
+.gbs-media-preview video {
+  max-width: 240px;
+  max-height: 140px;
+  display: block;
+  border: 1px solid #ddd;
+  background: #fff;
+}
+
+.gbs-media-preview-video video {
+  width: 240px;
+}
+
+.gbs-admin-section select {
+  max-width: 320px;
+}
+
+.gbs-button-fields {
+  margin-top: 10px;
+}
